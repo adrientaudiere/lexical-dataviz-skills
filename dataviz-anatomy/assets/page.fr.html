@@ -1,0 +1,272 @@
+<!doctype html>
+<!-- Template of the dataviz-anatomy skill, French page (English: page.html). Replace every text
+     in capitals, then delete the comments that give instructions. Keep the five tabs, the class
+     names, the notice, the theme button and the origin box. Remove a line, a row or a list that has nothing to say rather than
+     padding it. Headings and labels stay nouns: never a sentence addressed to the reader. The
+     French is written as French, not translated from the English page. -->
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>NOM COURT DE LA FIGURE : anatomie d'une figure</title>
+<!-- shortcut: the style and the drawings are read from the live site, so the page is plain offline
+     and follows the site's later changes; paste the stylesheet here and copy the drawings next to
+     the page when it must be kept as it is. -->
+<link rel="stylesheet" href="https://dataviz.adrientaudiere.com/assets/site.css">
+<style>
+.bar { display: flex; gap: .4rem 1.5rem; align-items: start; justify-content: space-between; padding: .6rem 2.5rem; border-bottom: 2px solid var(--ink); font-size: .9rem; }
+.notice { margin: 0; }
+.theme { flex: none; font: inherit; color: inherit; background: none; border: 1px solid var(--ink); padding: .15rem .7rem; cursor: pointer; }
+.page-head, .parts, #anatomy, .origin { max-width: 72rem; box-sizing: border-box; margin-inline: auto; padding-inline: 2.5rem; }
+.parts { display: flex; flex-wrap: wrap; gap: .3rem 1.6rem; margin-top: 1.2rem; border-bottom: 1px solid var(--hair); }
+.parts a { padding: .4rem 0; text-decoration: none; border-bottom: 3px solid transparent; margin-bottom: -1px; }
+.parts a[aria-current] { border-bottom-color: var(--deep); color: var(--deep); font-weight: 700; }
+#anatomy section { padding-top: 1.6rem; }
+/* The text keeps the text column of the site; figures and tables may use the whole width. */
+#anatomy :is(p, ul, ol, dl, h2, h3) { max-width: 46rem; }
+#anatomy p, #anatomy li { margin: .5rem 0 .9rem; }
+#anatomy h2 { color: var(--deep); }
+#anatomy h3 { margin-top: 1.6rem; }
+.board { margin-bottom: 1.6rem; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 2.5rem; align-items: start; }
+.facts { margin: 0; }
+.facts dt { margin-top: 1rem; color: var(--soft); font-size: .9rem; }
+.facts dt:first-child { margin-top: 0; }
+.facts dd { margin: .2rem 0 0; }
+.subject { margin: 0 0 1.4rem; }
+.subject img { display: block; max-width: 100%; height: auto; }
+.subject figcaption, .standing { color: var(--soft); font-size: .9rem; }
+.subject figcaption { margin-top: .5rem; max-width: 46rem; }
+/* A list whose items start with a drawing of the dictionary: a channel symbol, the schema of a chart type. */
+#anatomy .illustrated { list-style: none; padding: 0; }
+.illustrated li { position: relative; min-height: 4.4rem; padding-left: 5.6rem; }
+.illustrated img { position: absolute; left: 0; top: .15rem; width: 4.4rem; height: 4.4rem; object-fit: contain; }
+.facts .type { display: flex; gap: .9rem; align-items: center; margin-top: .5rem; }
+.facts .schema { flex: none; width: 5.5rem; height: auto; }
+#anatomy table { border-collapse: collapse; margin: .6rem 0 1rem; font-size: .95rem; }
+#anatomy th, #anatomy td { padding: .35rem 1.2rem .35rem 0; border-bottom: 1px solid var(--hair); text-align: left; vertical-align: top; }
+#anatomy pre { overflow-x: auto; padding: .8rem 1rem; border: 1px solid var(--hair); font-size: .9rem; }
+/* The box that says where the page comes from: under every tab. */
+.origin { margin-block: 3rem 2rem; }
+.origin > * { max-width: 46rem; }
+.origin h2 { padding-top: 1.2rem; border-top: 2px solid var(--ink); font-size: 1.15rem; }
+.origin p, .origin dl { font-size: .9rem; }
+.origin dl { display: grid; grid-template-columns: max-content 1fr; gap: .4rem 1.4rem; margin: 0; }
+.origin dt { color: var(--soft); }
+.origin dd { margin: 0; }
+@media (max-width: 52rem) {
+  .bar, .page-head, .parts, #anatomy, .origin { padding-inline: 1rem; }
+  .bar { flex-wrap: wrap; }
+  .origin dl { grid-template-columns: 1fr; gap: 0; }
+  .origin dd { margin-bottom: .5rem; }
+  .board { grid-template-columns: 1fr; gap: 0; }
+}
+@media print { #anatomy section[hidden] { display: block; } .parts { display: none; } }
+</style>
+</head>
+<body>
+<!-- Keep this notice as it is. -->
+<div class="bar">
+<p class="notice">Page écrite par un agent IA avec le skill <a href="https://dataviz.adrientaudiere.com/skills/dataviz-anatomy/SKILL.md">dataviz-anatomy</a>. Ce n'est pas une page du <a href="https://dataviz.adrientaudiere.com/">Lexique de la visualisation de données</a>, et son auteur ne l'a pas relue. <a href="#origin">Origine du document</a></p>
+<button class="theme" type="button" data-dark="Thème sombre" data-light="Thème clair">Thème sombre</button>
+</div>
+<div class="page-head">
+  <h1>NOM COURT DE LA FIGURE</h1>
+  <p class="sub">CE QUE LA FIGURE MONTRE, EN UNE PHRASE : QUELLE GRANDEUR, DE QUOI, OÙ, QUAND.</p>
+</div>
+<nav class="parts" aria-label="Parties">
+  <a href="#summary">Synthèse</a>
+  <a href="#reading">Lecture</a>
+  <a href="#production">Fabrication</a>
+  <a href="#review">Critique</a>
+  <a href="#vocabulary">Lexique</a>
+</nav>
+<main id="anatomy">
+
+<!-- Tab 1: the whole study on one screen. Every line is short and is detailed in another tab. -->
+<section id="summary">
+<div class="board">
+  <!-- The copy of the figure sits next to this page. The caption credits the author, links the
+       source and says which copy this is (file, size, date of a screen capture). -->
+  <figure class="subject">
+    <img src="FICHIER-DE-LA-FIGURE" alt="DESCRIPTION DE LA FIGURE POUR UN LECTEUR QUI NE LA VOIT PAS">
+    <figcaption>AUTEUR, ORGANISME, DATE. <a href="ADRESSE-DE-LA-PAGE-SOURCE">TITRE DE LA SOURCE</a>, NUMÉRO DE FIGURE ET PAGE S'IL Y EN A. COPIE ÉTUDIÉE ICI. LICENCE DE LA FIGURE, OU « licence non indiquée ». La figure reste à son auteur.</figcaption>
+  </figure>
+  <dl class="facts">
+    <dt>Type</dt>
+    <!-- One dd per chart type: a figure made of several layers or panels names each of them. The
+         schema is the address of the "Drawings" line of the entry; no such line: no image. -->
+    <dd class="type"><img class="drawing schema" src="ADRESSE-DU-SCHÉMA" alt=""><span><a href="ADRESSE-DE-LA-FICHE">TYPE DE FIGURE</a> : CE QUE MONTRE CETTE COUCHE OU CE PANNEAU, S'IL Y EN A PLUSIEURS</span></dd>
+    <dt>Canaux</dt>
+    <dd><a href="ADRESSE-DE-LA-FICHE">CANAL</a> : VARIABLE ; <a href="ADRESSE-DE-LA-FICHE">CANAL</a> : VARIABLE.</dd>
+    <dt>Auteur</dt>
+    <dd>AUTEUR, ORGANISME, DATE.</dd>
+    <dt>Outil</dt>
+    <dd>LOGICIEL OU LANGAGE <span class="standing">(indiqué, déduit ou inconnu)</span></dd>
+    <dt>Données</dt>
+    <dd>SOURCE ET DATE DES DONNÉES.</dd>
+  </dl>
+</div>
+<h2>Verdict</h2>
+<p>LA PREMIÈRE CHOSE À CORRIGER, ET CE QUE LA FIGURE RÉUSSIT, EN DEUX PHRASES.</p>
+<h3>Corrections prioritaires</h3>
+<ol>
+  <li>TROIS AU PLUS, UNE LIGNE CHACUNE ; LE DÉTAIL EST DANS L'ONGLET « CRITIQUE ».</li>
+</ol>
+</section>
+
+<!-- Tab 2, step 2 of the skill. Each statement ends with its standing, in a span. -->
+<section id="reading">
+<h2>Lecture</h2>
+<p class="standing">Chaque affirmation porte son statut : indiqué (sur la figure, dans sa source ou dans son code publié), déduit (de ce qui se voit), inconnu.</p>
+<p>TYPE DE FIGURE, AVEC LE LIEN VERS SA FICHE : <a href="ADRESSE-DE-LA-FICHE">carte choroplèthe</a>. RAISON DE CE NOM, S'IL N'ALLAIT PAS DE SOI. PLUSIEURS COUCHES OU PANNEAUX : UN PARAGRAPHE CHACUN.</p>
+<!-- A state or a detail discussed below: its capture or its crop, in a figure of its own, next to
+     the text. Repeat this figure, here and in the other tabs, once per state or detail. -->
+<figure class="subject">
+  <img src="FICHIER-D-UNE-CAPTURE-OU-D-UN-DÉTAIL" alt="CE QUE MONTRE CETTE CAPTURE">
+  <figcaption>ÉTAT OU DÉTAIL MONTRÉ (ZOOM, PANNEAU OUVERT, DÉTAIL DE LA LÉGENDE), ET DATE S'IL S'AGIT D'UNE CAPTURE D'ÉCRAN.</figcaption>
+</figure>
+<h3>Canaux</h3>
+<!-- The symbol of a channel is the address of the "Drawings" line of its entry. In this list and in
+     those of the last tab, an entry without such a line goes in a plain <ul> after the illustrated one. -->
+<ul class="illustrated">
+  <li><img class="drawing" src="ADRESSE-DU-SYMBOLE-DU-CANAL" alt=""><b><a href="ADRESSE-DE-LA-FICHE">CANAL</a></b> : LA VARIABLE QU'IL CODE ; SON ÉCHELLE (LINÉAIRE OU LOGARITHMIQUE, ORIGINE, UNITÉ, CLASSES). <span class="standing">(indiqué dans la légende)</span></li>
+</ul>
+<h3>Légende et annotations</h3>
+<p>CE QUE LA LÉGENDE EXPLIQUE, CE QUI EST ÉTIQUETÉ SUR LES DONNÉES, CE QUI RESTE À LA CHARGE DU LECTEUR.</p>
+<h3>Données</h3>
+<p>LA SOURCE TELLE QUE LA FIGURE LA CITE, SA DATE, L'UNITÉ D'OBSERVATION, LE TRAITEMENT AVANT LE TRACÉ. <span class="standing">(indiqué dans la légende)</span></p>
+<h3>Choix implicites</h3>
+<ul>
+  <li><b>LE CHOIX (PROJECTION, ORIGINE DE L'AXE, LARGEUR DES CLASSES…)</b> : CE QU'IL EST ICI ET SON EFFET SUR LA LECTURE. <span class="standing">(déduit de L'INDICE)</span></li>
+</ul>
+</section>
+
+<!-- Tab 3, step 3 of the skill. A guess says « probablement » and what it rests on. -->
+<section id="production">
+<h2>Fabrication</h2>
+<h3>Auteur</h3>
+<p>AUTEUR, ORGANISME, DATE, PUBLICATION. <span class="standing">(indiqué dans la signature)</span></p>
+<h3>Outil</h3>
+<p>LOGICIEL, LANGAGE DE PROGRAMMATION, PAQUETS, ET L'INDICE POUR CHACUN. <span class="standing">(déduit de L'INDICE)</span></p>
+<h3>Reproduction</h3>
+<ol>
+  <li>LES DONNÉES NÉCESSAIRES, PUIS UNE ÉTAPE PAR LIGNE : TRANSFORMATION, GÉOMÉTRIE, ÉCHELLES, ANNOTATIONS.</li>
+</ol>
+<pre><code>QUELQUES LIGNES DE CODE, SI ELLES AIDENT ; ELLES SONT DE L'AGENT, ET LA PAGE LE DIT.</code></pre>
+</section>
+
+<!-- Tab 4, step 4: the output of the dataviz-guidelines skill, under these headings. -->
+<section id="review">
+<h2>Critique</h2>
+<p><b>Verdict</b> : LA PREMIÈRE CHOSE À CORRIGER.</p>
+<h3>Corrections</h3>
+<ul>
+  <li><b><a href="ADRESSE-DE-LA-RECOMMANDATION">LA RECOMMANDATION, TELLE QUE LE SITE L'ÉNONCE</a></b><br>
+  <b>Constat</b> : CE QUI SE VOIT DANS CETTE FIGURE.<br>
+  <b>Correction</b> : CE QU'IL FAUT CHANGER ICI.<br>
+  <b>Sources</b> : N l'appuient, N la nuancent. CE QUE DISENT CELLES QUI LA NUANCENT, S'IL Y EN A.</li>
+</ul>
+<h3>Points forts</h3>
+<ul>
+  <li><a href="ADRESSE-DE-LA-RECOMMANDATION">LA RECOMMANDATION</a> : CE QUI LA MONTRE DANS CETTE FIGURE.</li>
+</ul>
+<h3>Points non vérifiés</h3>
+<ul>
+  <li>LA RECOMMANDATION : CE QU'IL FAUDRAIT POUR EN JUGER (LES DONNÉES, LE PUBLIC…).</li>
+</ul>
+<h3>Mesures</h3>
+<!-- Every number that is not on the figure: a contrast, a color-vision simulation, a size, a recount. -->
+<!-- Delete this line when no measure is read from a capture. -->
+<p class="standing">NAVIGATEUR ET TAILLE DE FENÊTRE DES CAPTURES OÙ LES MESURES SONT LUES.</p>
+<table>
+  <tr><th>Mesure</th><th>Valeur</th><th>Outil et version</th><th>Vérification</th></tr>
+  <tr><td>CE QUI EST MESURÉ, SUR QUOI</td><td>VALEUR</td><td>OUTIL, VERSION, FONCTION</td><td><a href="ADRESSE-D-UN-OUTIL-EN-LIGNE">OUTIL EN LIGNE</a>, AVEC LES VALEURS À Y SAISIR</td></tr>
+</table>
+<h3>Remarques de l'agent</h3>
+<ul>
+  <li>UNE REMARQUE QU'AUCUNE RECOMMANDATION NE COUVRE. ELLE EST DE L'AGENT : AUCUNE SOURCE DERRIÈRE.</li>
+</ul>
+</section>
+
+<!-- Tab 5, step 5: only links the script returned. After each link, what the entry or the guideline
+     itself says that serves here, never a conclusion about this figure that it does not draw. -->
+<section id="vocabulary">
+<h2>Lexique</h2>
+<h3>Comprendre</h3>
+<ul class="illustrated">
+  <li><img class="drawing" src="ADRESSE-DU-DESSIN" alt=""><a href="ADRESSE-DE-LA-FICHE">FICHE</a> : CE QU'ELLE DÉFINIT.</li>
+</ul>
+<h3>Refaire</h3>
+<ul class="illustrated">
+  <li><img class="drawing" src="ADRESSE-DU-DESSIN" alt=""><a href="ADRESSE-DE-LA-FICHE">FICHE</a> : SON EXEMPLE GGPLOT2 OU LES PAQUETS R QU'ELLE NOMME.</li>
+</ul>
+<h3>Améliorer</h3>
+<ul class="illustrated">
+  <li><img class="drawing" src="ADRESSE-DU-DESSIN" alt=""><a href="ADRESSE-DE-LA-FICHE-OU-DE-LA-RECOMMANDATION">FICHE OU RECOMMANDATION</a> : L'AUTRE TYPE DE FIGURE OU LA RÈGLE QU'ELLE DONNE.</li>
+</ul>
+</section>
+</main>
+<!-- Keep this box and fill it: it tells the reader where the page comes from. -->
+<aside class="origin" id="origin">
+<h2>Origine du document</h2>
+<p>Ce document est produit par un outil d'IA qui s'appuie sur le <a href="https://dataviz.adrientaudiere.com/">Lexique de la visualisation de données</a>, dictionnaire de la visualisation de données d'Adrien Taudière (IdEst). Ce n'est pas une page de ce dictionnaire.</p>
+<dl>
+  <dt>Date</dt>
+  <dd>DATE DONNÉE PAR « lexviz.py origin » (lue sur l'horloge du système).</dd>
+  <dt>Rédaction</dt>
+  <dd>Un agent IA, avec le skill <a href="https://dataviz.adrientaudiere.com/skills/dataviz-anatomy/SKILL.md">dataviz-anatomy</a>, version VERSION DU SKILL. La lecture et la critique de la figure sont de l'agent.</dd>
+  <dt>Modèle</dt>
+  <dd>NOM ET VERSION DU MODÈLE, OU « inconnu » (déclaré par l'agent).</dd>
+  <dt>Logiciel</dt>
+  <dd>LOGICIEL DONNÉ PAR « lexviz.py origin » (lu dans la variable d'environnement NOM-DE-LA-VARIABLE), OU LE PROGRAMME OÙ TOURNE L'AGENT ET SA VERSION (déclaré par l'agent).</dd>
+  <dt>Commande</dt>
+  <dd>« LA DEMANDE QUI A LANCÉ CE RAPPORT, MOT POUR MOT : LA COMMANDE OU LA PHRASE DE L'UTILISATEUR, SANS DONNÉE PERSONNELLE. » (recopiée par l'agent)</dd>
+  <dt>Lexique</dt>
+  <dd>Les définitions, les recommandations avec leurs sources et les dessins viennent du Lexique, consulté le DATE. Chaque lien mène à sa fiche ou à sa recommandation.</dd>
+  <dt>Figure</dt>
+  <dd>La figure et ses données restent à leur auteur, cité sous la figure. CAPTURES PRISES PAR L'AGENT LE DATE, S'IL Y EN A.</dd>
+  <dt>Mesures</dt>
+  <dd>Les outils nommés dans l'onglet « Critique ». SUPPRIMER CETTE LIGNE SI LA PAGE N'A AUCUNE MESURE.</dd>
+  <dt>Relecture</dt>
+  <dd>Aucune : ni l'auteur du Lexique ni l'auteur de la figure n'ont relu cette page.</dd>
+  <!-- Keep this line when the page shows a drawing of the dictionary; delete it otherwise. -->
+  <dt>Dessins</dt>
+  <dd>Symboles des canaux et schémas des types de figure : Adrien Taudière, Lexique de la visualisation de données, <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>.</dd>
+</dl>
+</aside>
+<script>
+// Light by default; the reader's choice of the dark theme is kept for this page.
+const theme = document.querySelector('.theme');
+function setTheme(name) {
+  document.documentElement.dataset.theme = name;
+  theme.textContent = name === 'dark' ? theme.dataset.light : theme.dataset.dark;
+}
+theme.onclick = () => {
+  setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+  try { localStorage.setItem('anatomy-theme', document.documentElement.dataset.theme); } catch (e) {}
+};
+try { setTheme(localStorage.getItem('anatomy-theme') === 'dark' ? 'dark' : 'light'); } catch (e) {}
+
+// One tab at a time; without this script the five sections follow one another.
+const tabs = [...document.querySelectorAll('.parts a')];
+let current = document.querySelector(tabs[0].hash);
+function show() {
+  const target = location.hash && document.getElementById(location.hash.slice(1));
+  // A link to what every tab shares (the origin box) leaves the open tab as it is.
+  current = target ? target.closest('#anatomy > section') || current : document.querySelector(tabs[0].hash);
+  for (const a of tabs) {
+    const on = a.hash === '#' + current.id;
+    document.querySelector(a.hash).hidden = !on;
+    on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+  }
+  // A tab opens at the top of the page, title and tab bar in view; another link goes to its target.
+  target && target !== current ? target.scrollIntoView() : scrollTo(0, 0);
+}
+addEventListener('hashchange', show);
+// Once the page is loaded too: the browser scrolls to the address's anchor after the first call.
+addEventListener('load', show);
+show();
+</script>
+</body>
+</html>
